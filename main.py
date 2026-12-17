@@ -1,20 +1,25 @@
-"""Text to the boss, two hours after the alarm did its job and snooze got promoted."""
+"""Morning-after memo: the alarm clock did everything right; new management did not."""
 from pathlib import Path
 
-TEXT = "Boss, my alarm did its job; I just promoted snooze to manager and it approved two hours of leave I never requested."
-assert len(TEXT) <= 180 and len(TEXT.split()) <= 25
+APOLOGY = (
+    "Boss, my alarm did its job; I just promoted snooze to manager "
+    "and it approved two hours of leave I never requested."
+)
+assert len(APOLOGY) <= 180, len(APOLOGY)
+assert len(APOLOGY.split()) <= 25, len(APOLOGY.split())
 
 
-def send():
-    box = Path("/output")
+def deliver() -> Path:
+    folder = Path("/output")
     try:
-        box.mkdir(parents=True, exist_ok=True)
+        folder.mkdir(parents=True, exist_ok=True)
     except OSError:
-        box = Path("output")
-        box.mkdir(exist_ok=True)
-    (box / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
-    print(TEXT)
+        folder = Path("output")
+        folder.mkdir(parents=True, exist_ok=True)
+    target = folder / "entry.txt"
+    target.write_text(APOLOGY + "\n", encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    send()
+    print(deliver(), APOLOGY)

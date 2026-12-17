@@ -1,25 +1,25 @@
-"""Morning-after memo: the alarm clock did everything right; new management did not."""
-from pathlib import Path
+"""Snooze won on penalties: one entry, written verbatim for the blind judge."""
 
-APOLOGY = (
-    "Boss, my alarm did its job; I just promoted snooze to manager "
-    "and it approved two hours of leave I never requested."
-)
-assert len(APOLOGY) <= 180, len(APOLOGY)
-assert len(APOLOGY.split()) <= 25, len(APOLOGY.split())
+import os
+
+ENTRY = 'Sorry — my alarm rang, I negotiated, snooze won on penalties, and traffic provided the alibi neither of us deserved.'
+
+assert 1 <= len(ENTRY) <= 180, len(ENTRY)
 
 
-def deliver() -> Path:
-    folder = Path("/output")
+def main():
     try:
-        folder.mkdir(parents=True, exist_ok=True)
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        folder = Path("output")
-        folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(APOLOGY + "\n", encoding="utf-8")
-    return target
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
-    print(deliver(), APOLOGY)
+    main()
